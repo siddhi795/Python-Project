@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Candidate List</title>
+</head>
+<body>
+    <h2>Candidate List</h2>
+
+    <form method="GET" action="{% url 'candidate_list' %}">
+        <input type="text" name="q" placeholder="Search skills" value="{{ request.GET.q|default:'' }}" />
+        <button type="submit">Search</button>
+        <a href="{% url 'upload_resume' %}">Upload New Resume</a>
+    </form>
+
+    {% if candidates and candidates.exists %}
+        <ul>
+        {% for c in candidates %}
+            <li>
+                <strong>{{ c.name|default:"Unnamed" }}</strong> - {{ c.email|default:"No email" }} - {{ c.phone|default:"No phone" }}
+                <br />
+                <a href="{% url 'candidate_detail' c.id %}">View Candidate</a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No candidates found yet.</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Candidate Detail</title>
+</head>
+<body>
+    <h2>Candidate Detail</h2>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% else %}
+        <p><strong>Name:</strong> {{ candidate.name|default:"Unnamed" }}</p>
+        <p><strong>Email:</strong> {{ candidate.email|default:"N/A" }}</p>
+        <p><strong>Phone:</strong> {{ candidate.phone|default:"N/A" }}</p>
+        <p><strong>Skills:</strong> {{ candidate.skills|linebreaksbr|default:"N/A" }}</p>
+        <p><strong>Education:</strong> {{ candidate.education|linebreaksbr|default:"N/A" }}</p>
+        <p><strong>Experience:</strong> {{ candidate.experience|linebreaksbr|default:"N/A" }}</p>
+        <p><strong>Resume File:</strong> {% if candidate.resume_file %}<a href="{{ candidate.resume_file.url }}">Download</a>{% else %}N/A{% endif %}</p>
+    {% endif %}
+
+    <p><a href="{% url 'candidate_list' %}">Back to list</a></p>
+</body>
+</html>

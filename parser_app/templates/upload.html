@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Resume</title>
+</head>
+<body>
+    <h2>Upload Resume (PDF/DOCX)</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Upload & Parse</button>
+    </form>
+
+    <a href="{% url 'candidate_list' %}">View Candidates</a>
+</body>
+</html>
